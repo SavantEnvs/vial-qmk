@@ -1,0 +1,11 @@
+project: savantenvs/vial-qmk
+target: fuzz_via_raw_hid
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_via_raw_hid/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_via_raw_hid
+    libfuzzer: true
+    timeout: 5

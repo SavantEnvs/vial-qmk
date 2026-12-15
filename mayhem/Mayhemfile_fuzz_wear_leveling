@@ -1,0 +1,11 @@
+project: savantenvs/vial-qmk
+target: fuzz_wear_leveling
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_wear_leveling/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_wear_leveling
+    libfuzzer: true
+    timeout: 5
